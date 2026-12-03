@@ -2,11 +2,10 @@
 
 Required if your team used AI. AI assistance is allowed and encouraged, but all team members must understand and verify the work they submit.
 
-Add one row per meaningful use. Keep it honest and short.
-
-|Date|Who|Tool|What you asked for|What you did with the answer|
-|-|-|-|-|-|
-|2026-12-03|Sabuj|ChatGPT|Help with Python environment setup, project structure, test failures, and code review preparation|Followed setup instructions, inspected project files, understood expected function behavior, and prepared review checks|
+| Date | Who | Tool | What you asked for | What you did with the answer |
+|---|---|---|---|---|
+| 2026-12-03 | Sabuj | ChatGPT | Help with Python environment setup, project structure, test failures, and code review preparation | Followed setup instructions, inspected project files, understood expected function behavior, and prepared review checks |
+| 2026-12-03 | Paul Sumit | ChatGPT | Asked for help understanding errors and implementing the `filter_records()` and `summarize()` functions in `src/process.py`. | Reviewed the suggested code, implemented both functions, and tested the program using `python -m pytest`. All 3 tests passed. |
 
 ## The rule you are graded on
 
@@ -20,6 +19,6 @@ If the answer to any of these is "the AI wrote it", that code is not finished ye
 
 ## Good prompts to reuse
 
-* "Explain this error message line by line: \[paste error]"
-* "I want to \[goal]. Here is my code: \[paste]. What is the smallest change that gets me there, and what does that change do?"
-* "Review this function for edge cases I have not handled. Do not rewrite it."
+- Explain this error message line by line.
+- I want to achieve a goal. Here is my code. What is the smallest change that gets me there, and what does that change do?
+- Review this function for edge cases I have not handled.
