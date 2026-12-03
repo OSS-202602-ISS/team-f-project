@@ -1,6 +1,6 @@
 # Student Server Status Tracker
 
-A Python command-line tool that reads server performance scores from a CSV file, filters servers using a minimum score, and displays a summary in the terminal.
+A Python command-line tool that reads server information from a CSV file, filters servers that are online and located in Asia, and displays the results in a formatted terminal table.
 
 **Team:** F  
 **Track:** A
@@ -11,22 +11,21 @@ The Student Server Status Tracker has three main stages:
 
 | Stage | Description |
 |---|---|
-| Input | Reads server names and scores from a CSV file |
-| Process | Keeps records whose scores meet the configured minimum score and calculates a summary |
-| Output | Displays filtered records in a formatted terminal table and can optionally export them to Excel |
+| Input | Reads server names, regions, statuses, and CPU usage from a CSV file |
+| Process | Keeps only servers whose region is Asia and whose status is online |
+| Output | Displays the filtered records in a formatted terminal table and can optionally export them to Excel |
 
 The default input file is `data/servers.csv`.
-
-The minimum score is configured in `config.yaml`. The current minimum score is 70.
 
 ## 2. Project Features
 
 - Reads server records from CSV files.
-- Filters records using a configurable minimum score.
-- Calculates the number of records kept, average score, and highest-scoring server.
-- Displays results in a formatted terminal table.
+- Filters servers based on region and status.
+- Keeps only online servers in the Asia region.
+- Displays server name, region, status, and CPU usage.
+- Shows the number of matching servers.
 - Supports optional Excel export.
-- Handles missing and empty CSV files with clear error messages.
+- Handles missing and invalid input files with error messages.
 - Includes automated tests using pytest.
 
 ## 3. Requirements
@@ -102,25 +101,31 @@ python -m src.main --input data/servers.csv --config config.yaml --excel output/
 
 ## 6. Input Data Format
 
-The CSV file must contain two columns:
+The CSV file must contain these four columns:
 
 | Column | Description |
 |---|---|
 | `name` | Server name |
-| `score` | Numeric server score |
+| `region` | Server location or region |
+| `status` | Server status, such as online or offline |
+| `cpu_usage` | Server CPU usage |
 
 Example from `data/servers.csv`:
 
 ```csv
-name,score
-Asia-Disk,92
-Asia-Memory,85
-Asia-Network,78
-Asia-Backup,65
-Asia-CPU,88
+name,region,status,cpu_usage
+Asia-Disk,Asia,online,45
+Asia-Memory,Asia,online,62
+Asia-Network,Asia,offline,30
+Asia-Backup,Asia,online,75
+Europe-CPU,Europe,online,55
 ```
 
-The application filters out records with scores below the configured minimum score.
+The application keeps records only when:
+- The region is `Asia`.
+- The status is `online`.
+
+Other records are excluded from the results.
 
 ## 7. Configuration
 
@@ -130,15 +135,11 @@ Current configuration:
 
 ```yaml
 title: "Student Server Status Tracker"
-min_score: 70
 ```
 
-Configuration options:
+Configuration option:
 
 - `title`: Heading displayed above the result table.
-- `min_score`: Minimum score required for a record to be included.
-
-Records below the minimum score are excluded.
 
 ## 8. Example Output
 
@@ -153,16 +154,15 @@ Example output:
 ```text
 Student Server Status Tracker
 
-Name          Score
-Asia-Disk       92
-Asia-Memory     85
-Asia-Network    78
-Asia-CPU        88
+Name          Region  Status  CPU Usage
+Asia-Disk     Asia    online       45
+Asia-Memory   Asia    online       62
+Asia-Backup   Asia    online       75
 
-4 record(s) kept - average 85.8, highest Asia-Disk
+3 online server(s) in Asia
 ```
 
-This example uses the sample CSV data and a minimum score of 70. Actual formatting may depend on the terminal table output.
+The output contains only online servers in the Asia region. Actual table formatting may vary depending on the terminal.
 
 ## 9. Run Automated Tests
 
@@ -175,8 +175,8 @@ python -m pytest -v
 The current test suite contains three tests:
 
 - `test_format_label`
-- `test_filter_records_keeps_only_high_scores`
-- `test_summarize_describes_the_records`
+- `test_filter_records_keeps_only_online_asia_servers`
+- `test_summarize_counts_records`
 
 Previously verified test result:
 
@@ -239,7 +239,7 @@ See `CONTRIBUTING.md` for contribution instructions.
 
 - [x] Working application
 - [x] CSV input file
-- [x] Score-based processing
+- [x] Online and Asia filtering
 - [x] Terminal output
 - [x] Automated tests passing
 - [x] Project plan
