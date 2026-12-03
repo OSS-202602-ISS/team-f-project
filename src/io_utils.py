@@ -1,15 +1,5 @@
-"""Input and output helpers - already written for you.
 
-Read this file to see how the whitelisted libraries are used in practice, but
-you do not have to change anything here to finish track A.
-
-Libraries used here (all from the course whitelist):
-    PyYAML  - read config.yaml
-    pandas  - read the input CSV
-    rich    - print the result table in the terminal
-    openpyxl- save the result as an Excel file (through pandas)
-    loguru  - log what the tool is doing
-"""
+"""Input and output helpers for the Student Server Status Tracker."""
 
 from __future__ import annotations
 
@@ -33,7 +23,7 @@ def load_config(path: str | Path) -> dict:
 
 
 def read_records(path: str | Path) -> list[dict]:
-    """Read the input CSV into a list of dictionaries (one per row)."""
+    """Read the input CSV into a list of dictionaries."""
     frame = pd.read_csv(path)
     records = frame.to_dict(orient="records")
     logger.info("Read {} records from {}", len(records), path)
@@ -41,17 +31,26 @@ def read_records(path: str | Path) -> list[dict]:
 
 
 def render_table(records: list[dict], title: str) -> None:
-    """Print the records as a table in the terminal."""
+    """Print server records as a terminal table."""
     table = Table(title=title)
     table.add_column("Name")
-    table.add_column("Score", justify="right")
+    table.add_column("Region")
+    table.add_column("Status")
+    table.add_column("CPU Usage", justify="right")
+
     for record in records:
-        table.add_row(str(record["name"]), str(record["score"]))
+        table.add_row(
+            str(record["name"]),
+            str(record["region"]),
+            str(record["status"]),
+            str(record["cpu_usage"]),
+        )
+
     console.print(table)
 
 
 def save_excel(records: list[dict], path: str | Path) -> None:
-    """Save the records as an .xlsx file next to your project."""
+    """Save records as an Excel file."""
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(records).to_excel(path, index=False)
     logger.info("Saved {} records to {}", len(records), path)
