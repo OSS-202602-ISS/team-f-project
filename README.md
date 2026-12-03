@@ -1,7 +1,7 @@
 
 # Student Server Status Tracker
 
-A Python command-line tool that reads server performance scores from a CSV file, filters servers using a minimum score, and displays a summary in the terminal.
+A Python command-line tool that reads server information from a CSV file, identifies servers that are online and located in Asia, and displays the results in a formatted terminal table.
 
 **Team:** F
 **Track:** A
@@ -12,22 +12,23 @@ The Student Server Status Tracker has three main stages:
 
 | Stage | Description |
 |---|---|
-| Input | Reads server names and scores from a CSV file |
-| Process | Keeps records whose scores meet the configured minimum score and calculates a summary |
-| Output | Displays the filtered records in a formatted terminal table and can optionally export them to Excel |
+| Input | Reads server names, regions, statuses, and CPU usage from a CSV file |
+| Process | Keeps only servers with `status = online` and `region = Asia` |
+| Output | Displays matching servers in a formatted terminal table and optionally exports them to Excel |
 
 The default input file is `data/servers.csv`.
 
-The minimum score is configured in `config.yaml`. The current minimum score is 70.
+Filtering is case-insensitive. For example, `ASIA`, `Asia`, and `asia` are treated equally.
 
 ## 2. Project Features
 
 - Reads server records from CSV files.
-- Filters records using a configurable minimum score.
-- Calculates the number of records kept, average score, and highest-scoring server.
-- Displays results in a formatted terminal table.
+- Filters servers that are online and located in Asia.
+- Displays server name, region, status, and CPU usage.
 - Supports optional Excel export.
-- Handles missing and empty CSV files with clear error messages.
+- Handles missing files and invalid CSV columns with clear error messages.
+- Rejects records with missing or empty required values.
+- Displays a clear message when no servers match.
 - Includes automated tests using pytest.
 
 ## 3. Requirements
@@ -75,7 +76,7 @@ Run the application with the default input file:
 python -m src.main
 ```
 
-The application reads `data/servers.csv` and uses the settings in `config.yaml`.
+The application reads `data/servers.csv` and uses the title in `config.yaml`.
 
 ### Use a different CSV file
 
@@ -103,41 +104,52 @@ python -m src.main --input data/servers.csv --config config.yaml --excel output/
 
 ## 6. Input Data Format
 
-The CSV file must contain two columns:
+The CSV file must contain these four columns:
 
 | Column | Description |
 |---|---|
 | `name` | Server name |
-| `score` | Numeric server score |
+| `region` | Server geographical region |
+| `status` | Server status, such as online or offline |
+| `cpu_usage` | Server CPU usage percentage |
 
 Example from `data/servers.csv`:
 
 ```csv
-name,score
-Asia-Disk,92
-Asia-Memory,85
-Asia-Network,78
-Asia-Backup,65
-Asia-CPU,88
+name,region,status,cpu_usage
+Asia-Disk,Asia,online,45
+Asia-Memory,Asia,offline,80
+Asia-Network,Asia,online,65
+Europe-Backup,Europe,online,30
+Asia-CPU,Asia,online,90
 ```
 
-## 7. Configuration
+## 7. Filtering Rules
 
-The application reads its settings from `config.yaml`.
+A server is included in the results only when both conditions are true:
+
+1. Its region is `Asia`.
+2. Its status is `online`.
+
+The filtering is case-insensitive.
+
+Records with missing required fields or empty required values are rejected with a clear error.
+
+Servers outside Asia and servers with an offline status are excluded.
+
+## 8. Configuration
+
+The application reads its display settings from `config.yaml`.
 
 Current configuration:
 
 ```yaml
-title: "Server Check Results"
-min_score: 70
+title: "Student Server Status Tracker"
 ```
 
-- `title`: Heading displayed above the result table.
-- `min_score`: Minimum score required for a record to be included.
+- `title`: Heading displayed above the terminal result table.
 
-Records below the minimum score are excluded.
-
-## 8. Example Output
+## 9. Example Output
 
 Command:
 
@@ -148,20 +160,19 @@ python -m src.main
 Example output:
 
 ```text
-Server Check Results
+Student Server Status Tracker
 
-Name          Score
-Asia-Disk       92
-Asia-Memory     85
-Asia-Network    78
-Asia-CPU        88
+Name          Region  Status  CPU Usage
+Asia-Disk     Asia    online       45%
+Asia-Network  Asia    online       65%
+Asia-CPU      Asia    online       90%
 
-4 record(s) kept - average 85.8, highest Asia-disk
+3 online server(s) found in Asia.
 ```
 
-The example uses the current sample CSV and minimum score of 70.
+The example uses the current sample CSV. Only three of the five input records match the filtering rules.
 
-## 9. Run Automated Tests
+## 10. Run Automated Tests
 
 Run all tests:
 
@@ -169,19 +180,27 @@ Run all tests:
 python -m pytest -v
 ```
 
-The current test suite contains three tests:
+The test suite contains 11 test cases covering:
 
-- `test_format_label`
-- `test_filter_records_keeps_only_high_scores`
-- `test_summarize_describes_the_records`
+- Server name formatting.
+- Online and Asia filtering.
+- Preservation of the original input records.
+- Case-insensitive filtering.
+- No matching servers.
+- Missing required fields.
+- Rejection of `None` values.
+- Rejection of empty strings.
+- Rejection of whitespace-only values.
+- Rejection of `NaN` values.
+- Empty input.
 
 Latest verified result:
 
 ```text
-3 passed
+11 passed
 ```
 
-## 10. Project Structure
+## 11. Project Structure
 
 ```text
 team-f-project/
@@ -212,7 +231,7 @@ team-f-project/
 |-- README.md
 ```
 
-## 11. Team Members
+## 12. Team Members
 
 | Role | Member |
 |---|---|
@@ -220,7 +239,7 @@ team-f-project/
 | Developer | Paul Sumit |
 | Documentation | Lama Sanam |
 
-## 12. Contribution Rules
+## 13. Contribution Rules
 
 - Create a feature branch before making changes.
 - Do not push directly to `main`.
@@ -232,11 +251,11 @@ team-f-project/
 
 See `CONTRIBUTING.md` for contribution instructions.
 
-## 13. Submission Checklist
+## 14. Submission Checklist
 
 - [x] Working application
 - [x] CSV input file
-- [x] Score-based processing
+- [x] Online and Asia filtering
 - [x] Terminal output
 - [x] Automated tests passing
 - [x] Project plan

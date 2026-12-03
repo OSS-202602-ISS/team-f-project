@@ -1,12 +1,10 @@
 
-"""Entry point: the one command that runs your tool.
+"""Entry point for the Student Server Status Tracker.
 
+Run with:
     python -m src.main
-    python -m src.main --input data/sample_input.csv --config config.yaml
-
-Pipeline:
-    read_records() -> filter_records() + summarize()
-    -> render_table() / save_excel()
+    python -m src.main --input data/sample_input.csv
+    python -m src.main --excel output/servers.xlsx
 """
 
 from __future__ import annotations
@@ -44,45 +42,26 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     load_dotenv()
-
     args = parse_args(argv)
 
     try:
         config = io_utils.load_config(args.config)
         records = io_utils.read_records(args.input)
-
-        kept = process.filter_records(records, config["min_score"])
-        summary = process.summarize(kept)
-
-    except NotImplementedError as error:
-        logger.error("{}", error)
-        print(
-            "A required processing function is not implemented yet.",
-            file=sys.stderr,
-        )
-        return 1
+        kept = process.filter_records(records)
 
     except (FileNotFoundError, KeyError, ValueError) as error:
         logger.error("{}", error)
         print(f"Error: {error}", file=sys.stderr)
         return 1
 
-    io_utils.render_table(
-        kept,
-        title=config.get("title", "Server Check Results"),
-    )
+    title = config.get("title", "Student Server Status Tracker")
 
-    highest = (
-        process.format_label(str(summary["highest"]["name"]))
-        if summary["highest"]
-        else "n/a"
-    )
+    io_utils.render_table(kept, title=title)
 
-    print(
-        f"{summary['count']} record(s) kept - "
-        f"average {summary['average']}, "
-        f"highest {highest}"
-    )
+    print(f"{len(kept)} online server(s) found in Asia.")
+
+    if not kept:
+        print("No matching servers were found.")
 
     if args.excel:
         io_utils.save_excel(kept, args.excel)
