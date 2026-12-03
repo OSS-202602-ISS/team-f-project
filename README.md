@@ -1,9 +1,8 @@
-
 # Student Server Status Tracker
 
 A Python command-line tool that reads server performance scores from a CSV file, filters servers using a minimum score, and displays a summary in the terminal.
 
-**Team:** F
+**Team:** F  
 **Track:** A
 
 ## 1. What This Tool Does
@@ -14,7 +13,7 @@ The Student Server Status Tracker has three main stages:
 |---|---|
 | Input | Reads server names and scores from a CSV file |
 | Process | Keeps records whose scores meet the configured minimum score and calculates a summary |
-| Output | Displays the filtered records in a formatted terminal table and can optionally export them to Excel |
+| Output | Displays filtered records in a formatted terminal table and can optionally export them to Excel |
 
 The default input file is `data/servers.csv`.
 
@@ -45,7 +44,7 @@ git clone https://github.com/OSS-202602-ISS/team-f-project.git
 cd team-f-project
 ```
 
-Create a virtual environment:
+Create a virtual environment.
 
 **Windows Command Prompt:**
 
@@ -69,7 +68,7 @@ pip install -r requirements.txt
 
 ## 5. Run the Application
 
-Run the application with the default input file:
+Run the application using the default input file:
 
 ```bash
 python -m src.main
@@ -121,6 +120,8 @@ Asia-Backup,65
 Asia-CPU,88
 ```
 
+The application filters out records with scores below the configured minimum score.
+
 ## 7. Configuration
 
 The application reads its settings from `config.yaml`.
@@ -128,9 +129,11 @@ The application reads its settings from `config.yaml`.
 Current configuration:
 
 ```yaml
-title: "Server Check Results"
+title: "Student Server Status Tracker"
 min_score: 70
 ```
+
+Configuration options:
 
 - `title`: Heading displayed above the result table.
 - `min_score`: Minimum score required for a record to be included.
@@ -139,7 +142,7 @@ Records below the minimum score are excluded.
 
 ## 8. Example Output
 
-Command:
+Run the application:
 
 ```bash
 python -m src.main
@@ -148,7 +151,7 @@ python -m src.main
 Example output:
 
 ```text
-Server Check Results
+Student Server Status Tracker
 
 Name          Score
 Asia-Disk       92
@@ -156,10 +159,10 @@ Asia-Memory     85
 Asia-Network    78
 Asia-CPU        88
 
-4 record(s) kept - average 85.8, highest Asia-disk
+4 record(s) kept - average 85.8, highest Asia-Disk
 ```
 
-The example uses the current sample CSV and minimum score of 70.
+This example uses the sample CSV data and a minimum score of 70. Actual formatting may depend on the terminal table output.
 
 ## 9. Run Automated Tests
 
@@ -175,7 +178,7 @@ The current test suite contains three tests:
 - `test_filter_records_keeps_only_high_scores`
 - `test_summarize_describes_the_records`
 
-Latest verified result:
+Previously verified test result:
 
 ```text
 3 passed
@@ -241,4 +244,4 @@ See `CONTRIBUTING.md` for contribution instructions.
 - [x] Automated tests passing
 - [x] Project plan
 - [x] Manual test documentation
-- [ ] Final team review and submission verification
+- [ ] Final team review and submission verificatio
