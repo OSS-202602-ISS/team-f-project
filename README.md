@@ -1,9 +1,8 @@
-
 # Student Server Status Tracker
 
 A Python command-line tool that reads server information from a CSV file, identifies servers that are online and located in Asia, and displays the results in a formatted terminal table.
 
-**Team:** F
+**Team:** F  
 **Track:** A
 
 ## 1. What This Tool Does
@@ -35,7 +34,13 @@ Filtering is case-insensitive. For example, `ASIA`, `Asia`, and `asia` are treat
 
 - Python 3.13 or a compatible Python version.
 - pip
-- Windows Command Prompt, macOS Terminal, or Linux terminal.
+- Dependencies listed in `requirements.txt`.
+- Windows, macOS, or Linux terminal.
+
+Main libraries:
+- pandas
+- rich
+- pytest for testing
 
 ## 4. Installation
 
