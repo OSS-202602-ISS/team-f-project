@@ -1,14 +1,4 @@
 
-"""Entry point: the one command that runs your tool.
-
-    python -m src.main
-    python -m src.main --input data/sample_input.csv --config config.yaml
-
-Pipeline:
-    read_records() -> filter_records() + summarize()
-    -> render_table() / save_excel()
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -20,47 +10,25 @@ from loguru import logger
 from src import io_utils, process
 
 
-def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(
         description="Student Server Status Tracker"
     )
-    parser.add_argument(
-        "--input",
-        default="data/servers.csv",
-        help="input CSV file",
-    )
-    parser.add_argument(
-        "--config",
-        default="config.yaml",
-        help="YAML config file",
-    )
-    parser.add_argument(
-        "--excel",
-        default="",
-        help="optional .xlsx output path",
-    )
+    parser.add_argument("--input", default="data/servers.csv")
+    parser.add_argument("--config", default="config.yaml")
+    parser.add_argument("--excel", default="")
     return parser.parse_args(argv)
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv=None):
     load_dotenv()
-
     args = parse_args(argv)
 
     try:
         config = io_utils.load_config(args.config)
         records = io_utils.read_records(args.input)
-
-        kept = process.filter_records(records, config["min_score"])
+        kept = process.filter_records(records)
         summary = process.summarize(kept)
-
-    except NotImplementedError as error:
-        logger.error("{}", error)
-        print(
-            "A required processing function is not implemented yet.",
-            file=sys.stderr,
-        )
-        return 1
 
     except (FileNotFoundError, KeyError, ValueError) as error:
         logger.error("{}", error)
@@ -72,17 +40,7 @@ def main(argv: list[str] | None = None) -> int:
         title=config.get("title", "Server Check Results"),
     )
 
-    highest = (
-        process.format_label(str(summary["highest"]["name"]))
-        if summary["highest"]
-        else "n/a"
-    )
-
-    print(
-        f"{summary['count']} record(s) kept - "
-        f"average {summary['average']}, "
-        f"highest {highest}"
-    )
+    print(f"{summary['count']} online server(s) in Asia")
 
     if args.excel:
         io_utils.save_excel(kept, args.excel)
