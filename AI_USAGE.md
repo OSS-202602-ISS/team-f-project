@@ -1,11 +1,15 @@
 # AI Usage Log
 
-Required if your team used AI. AI assistance is allowed and encouraged, but all team members must understand and verify the work they submit.
+AI assistance was used during project development for understanding errors, reviewing code, implementing functionality, updating documentation, and preparing tests.
+
+All team members are responsible for understanding and verifying the code they submit.
 
 | Date | Who | Tool | What you asked for | What you did with the answer |
 |---|---|---|---|---|
-| 2026-12-03 | Sabuj | ChatGPT | Help with Python environment setup, project structure, test failures, and code review preparation | Followed setup instructions, inspected project files, understood expected function behavior, and prepared review checks |
-| 2026-12-03 | Paul Sumit | ChatGPT | Asked for help understanding errors and implementing the `filter_records()` and `summarize()` functions in `src/process.py`. | Reviewed the suggested code, implemented both functions, and tested the program using `python -m pytest`. All 3 tests passed. |
+| 2026-12-03 | Sabuj | ChatGPT | Help with Python environment setup, project structure, test failures, and code review preparation. | Followed setup instructions, inspected project files, understood expected function behavior, and prepared review checks. |
+| 2026-12-03 | Sabuj | ChatGPT | Help implementing the approved online and Asia server filtering requirements, updating the application, tests, CSV files, configuration, and documentation. | Reviewed and applied the suggested changes, tested the application, verified both CSV inputs, checked Excel export, added missing-value validation tests, and ran all 11 automated test cases successfully. |
+| 2026-12-03 | Sabuj | ChatGPT | Help reviewing outdated score-based references and updating the manual test documentation and README. | Inspected project files, updated documentation, and verified the documented results against actual application output. |
+| 2026-12-04 | Sabuj | ChatGPT | Help reviewing the pull request, checking README accuracy, and improving project documentation. | Reviewed the README and AI usage log, checked documentation against the implemented features, and prepared documentation updates for the pull request. |
 
 ## The rule you are graded on
 
@@ -22,3 +26,4 @@ If the answer to any of these is "the AI wrote it", that code is not finished ye
 - Explain this error message line by line.
 - I want to achieve a goal. Here is my code. What is the smallest change that gets me there, and what does that change do?
 - Review this function for edge cases I have not handled.
+- Help me write tests for the requirements in the approved project plan.

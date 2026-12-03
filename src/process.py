@@ -1,36 +1,52 @@
 
-"""The one file your team is expected to change first.
-
-This module holds the processing step of the tool.
-"""
+"""Processing functions for the Student Server Status Tracker."""
 
 from __future__ import annotations
 
+import math
+
 
 def format_label(name: str) -> str:
-    """Return a display label for a record name."""
+    """Return a clean display label for a server name."""
     return " ".join(word.capitalize() for word in name.strip().split())
 
 
-def filter_records(records: list[dict], min_score: int) -> list[dict]:
-    """Keep only records whose score is greater than or equal to min_score."""
-    return [r for r in records if r["score"] >= min_score]
+def filter_records(records: list[dict]) -> list[dict]:
+    """Keep only servers that are online and located in Asia.
 
+    Matching is case-insensitive. The original records are not modified.
+    """
+    required_fields = {"name", "region", "status", "cpu_usage"}
 
-def summarize(records: list[dict]) -> dict:
-    """Summarize the filtered records."""
-    if not records:
-        return {
-            "count": 0,
-            "highest": None,
-            "average": 0.0,
-        }
+    for index, record in enumerate(records):
+        missing = required_fields - record.keys()
+        if missing:
+            fields = ", ".join(sorted(missing))
+            raise ValueError(
+                f"Record {index + 1} is missing required field(s): {fields}"
+            )
 
-    highest = max(records, key=lambda r: r["score"])
-    average = round(sum(r["score"] for r in records) / len(records), 1)
+        for field in required_fields:
+            value = record[field]
 
-    return {
-        "count": len(records),
-        "highest": highest,
-        "average": average,
-    }
+            if value is None:
+                raise ValueError(
+                    f"Record {index + 1} contains an empty required field: {field}"
+                )
+
+            if isinstance(value, str) and not value.strip():
+                raise ValueError(
+                    f"Record {index + 1} contains an empty required field: {field}"
+                )
+
+            if isinstance(value, float) and math.isnan(value):
+                raise ValueError(
+                    f"Record {index + 1} contains an empty required field: {field}"
+                )
+
+    return [
+        record
+        for record in records
+        if str(record["region"]).strip().casefold() == "asia"
+        and str(record["status"]).strip().casefold() == "online"
+    ]

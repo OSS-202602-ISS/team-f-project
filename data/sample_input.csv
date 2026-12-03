@@ -1,6 +1,6 @@
-name,score
-disk,92
-memory,41
-network,78
-backup,65
-cpu,88
+name,region,status,cpu_usage
+Disk,Asia,online,45
+Memory,Asia,offline,80
+Network,Asia,online,65
+Backup,Europe,online,30
+CPU,Asia,online,90
