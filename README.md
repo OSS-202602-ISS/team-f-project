@@ -244,4 +244,4 @@ See `CONTRIBUTING.md` for contribution instructions.
 - [x] Automated tests passing
 - [x] Project plan
 - [x] Manual test documentation
-- [ ] Final team review and submission verificatio
+- [ ] Final team review and submission verification
