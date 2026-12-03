@@ -1,24 +1,34 @@
+
 # Execution Results / Manual Test Table
 
-## Manual test table
+## Manual Test Table
 
-| # | Case | Command / input | Expected | What actually happened | Pass? |
+| # | Test Case | Command / Input | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| 1 | Normal input | `python -m src.main --input data/sample_input.csv --config config.yaml` | Table with records above the threshold | Read 5 records, kept 3 records, average 86.0, highest Disk (92). | Yes |
-| 2 | Empty input file | `python -m src.main --input data/empty.csv --config config.yaml` | Clear message, no crash | Crashed with pandas.errors.EmptyDataError: No columns to parse from file. | No |
-| 3 | Missing input file | `python -m src.main --input data/nope.csv --config config.yaml` | Clear message naming the file | Crashed with FileNotFoundError: data/nope.csv. | No |
-| 4 | Threshold keeps nothing | `min_score: 999` in config | Empty table, count 0, no crash | Read 5 records, kept 0 records, average 0.0, highest n/a. | Yes |
-| 5 | Excel output | `python -m src.main --input data/sample_input.csv --config config.yaml --excel output/results.xlsx` | Excel file created successfully | Created output/results.xlsx (4,906 bytes). | Yes |
-| 6 | Automated tests | `python -m pytest` | All tests pass | 3 passed in 0.03s. | Yes |
+| 1 | Normal input | `python -m src.main` | Read server CSV and display records with scores at least 70 | Read 5 records, kept 4, average 85.8, highest Asia-Disk (92). | PASS |
+| 2 | Empty input file | `python -m src.main --input data/empty.csv` | Display a clear error without an unhandled traceback | Displayed `No columns to parse from file`. | PASS |
+| 3 | Missing input file | `python -m src.main --input data/nope.csv` | Display a clear error identifying the missing file | Displayed a clear file-not-found error. | PASS |
+| 4 | Threshold keeps nothing | `min_score: 999` in config | Display an empty result without crashing | Previously verified: 0 records kept, average 0.0, highest n/a. | PASS |
+| 5 | Excel output | `python -m src.main --excel output/servers.xlsx` | Create an Excel file containing filtered records | Created `output/servers.xlsx` with 4 records. | PASS |
+| 6 | Automated tests | `python -m pytest -v` | All automated tests pass | 3 tests passed in 0.04 seconds. | PASS |
 
-## Automated tests
+## Automated Tests
 
-Command: `python -m pytest`
+Command: `python -m pytest -v`
 
-Result: 3 passed in 0.03s
+Result: 3 passed in 0.04 seconds.
 
-## Known limitations
+## Current Application Behavior
 
-- Empty CSV files cause pandas.errors.EmptyDataError.
-- Missing input files cause FileNotFoundError.
-- Error handling for these cases has not yet been implemented.
+- Default input: `data/servers.csv`
+- Minimum score: 70
+- Input records: 5
+- Records kept: 4
+- Average score: 85.8
+- Excel export: Supported through the `--excel` option.
+
+## Notes
+
+- Empty CSV files are handled with a clear error message.
+- Missing input files are handled with a clear error message.
+- The application uses score-based filtering.
