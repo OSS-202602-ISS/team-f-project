@@ -1,8 +1,10 @@
+
 """Main entry point for the Student Server Status Tracker."""
 
 from __future__ import annotations
 
 import argparse
+import sys
 
 from dotenv import load_dotenv
 from loguru import logger
@@ -27,7 +29,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--excel",
         default="",
-        help="optional Excel output path",
+        help="optional .xlsx output path",
     )
     return parser.parse_args(argv)
 
@@ -36,10 +38,24 @@ def main(argv: list[str] | None = None) -> int:
     load_dotenv()
 
     args = parse_args(argv)
-    config = io_utils.load_config(args.config)
 
-    records = io_utils.read_records(args.input)
-    filtered = process.filter_servers(records)
+    try:
+        config = io_utils.load_config(args.config)
+        records = io_utils.read_records(args.input)
+        filtered = process.filter_servers(records)
+
+    except NotImplementedError as error:
+        logger.error("{}", error)
+        print(
+            "A required processing function is not implemented yet.",
+            file=sys.stderr,
+        )
+        return 1
+
+    except (FileNotFoundError, KeyError, ValueError) as error:
+        logger.error("{}", error)
+        print(f"Error: {error}", file=sys.stderr)
+        return 1
 
     logger.info(
         "Found {} online servers in Asia out of {} records",

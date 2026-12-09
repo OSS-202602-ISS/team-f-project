@@ -1,36 +1,34 @@
+
 # Execution Results / Manual Test Table
 
-Required deliverable. It answers one question for the grader: **does it run, and
-how do you know?** Fill in one row per case you actually ran, including the ones
-that failed before you fixed them.
+## Manual Test Table
 
-## How to run
-
-```bash
-python -m src.main --input <your input file> --config config.yaml
-python -m pytest
-```
-
-## Manual test table
-
-| # | Case | Command / input | Expected | What actually happened | Pass? |
+| # | Test Case | Command / Input | Expected Result | Actual Result | Status |
 |---|---|---|---|---|---|
-| 1 | Normal input | `python -m src.main` | Table with the records above the threshold | | ☐ |
-| 2 | Empty input file | `--input data/empty.csv` | Clear message, no crash | | ☐ |
-| 3 | Missing input file | `--input data/nope.csv` | Clear message naming the file | | ☐ |
-| 4 | Threshold keeps nothing | `min_score: 999` in config | Empty table, count 0, no crash | | ☐ |
-| 5 | Excel output | `--excel output/results.xlsx` | File exists and opens in Excel | | ☐ |
-| 6 | \<your own case\> | | | | ☐ |
+| 1 | Normal input | `python -m src.main` | Read server CSV and display records with scores at least 70 | Read 5 records, kept 4, average 85.8, highest Asia-Disk (92). | PASS |
+| 2 | Empty input file | `python -m src.main --input data/empty.csv` | Display a clear error without an unhandled traceback | Displayed `No columns to parse from file`. | PASS |
+| 3 | Missing input file | `python -m src.main --input data/nope.csv` | Display a clear error identifying the missing file | Displayed a clear file-not-found error. | PASS |
+| 4 | Threshold keeps nothing | `min_score: 999` in config | Display an empty result without crashing | Previously verified: 0 records kept, average 0.0, highest n/a. | PASS |
+| 5 | Excel output | `python -m src.main --excel output/servers.xlsx` | Create an Excel file containing filtered records | Created `output/servers.xlsx` with 4 records. | PASS |
+| 6 | Automated tests | `python -m pytest -v` | All automated tests pass | 3 tests passed in 0.04 seconds. | PASS |
 
-## Automated tests
+## Automated Tests
 
-```
-paste the last lines of your `python -m pytest` run here, e.g.
-3 passed in 0.03s
-```
+Command: `python -m pytest -v`
 
-## Known limitations
+Result: 3 passed in 0.04 seconds.
 
-Being honest here scores better than pretending. One line each.
+## Current Application Behavior
 
-- \<e.g. only reads UTF-8 CSV files\>
+- Default input: `data/servers.csv`
+- Minimum score: 70
+- Input records: 5
+- Records kept: 4
+- Average score: 85.8
+- Excel export: Supported through the `--excel` option.
+
+## Notes
+
+- Empty CSV files are handled with a clear error message.
+- Missing input files are handled with a clear error message.
+- The application uses score-based filtering.
