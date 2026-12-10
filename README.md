@@ -1,4 +1,3 @@
-
 # Student Server Status Tracker
 
 A Python command-line tool that reads server performance scores from a CSV file, filters servers using a minimum score, and displays a summary in the terminal.
@@ -12,9 +11,9 @@ The Student Server Status Tracker has three main stages:
 
 | Stage | Description |
 |---|---|
-| Input | Reads server names and scores from a CSV file |
-| Process | Keeps records whose scores meet the configured minimum score and calculates a summary |
-| Output | Displays the filtered records in a formatted terminal table and can optionally export them to Excel |
+| Input | Reads server names and scores from a CSV file. |
+| Process | Keeps records whose scores meet the configured minimum score and calculates a summary. |
+| Output | Displays filtered records in a formatted terminal table and can optionally export them to Excel. |
 
 The default input file is `data/servers.csv`.
 
@@ -34,7 +33,7 @@ The minimum score is configured in `config.yaml`. The current minimum score is 7
 
 - Python 3.13 or a compatible Python version.
 - pip
-- Windows Command Prompt, macOS Terminal, or Linux terminal.
+- Windows Command Prompt, PowerShell, macOS Terminal, or Linux terminal.
 
 ## 4. Installation
 
@@ -47,9 +46,9 @@ cd team-f-project
 
 Create a virtual environment:
 
-**Windows Command Prompt:**
+**Windows:**
 
-```bat
+```powershell
 python -m venv .venv
 .venv\Scripts\activate
 ```
@@ -110,7 +109,7 @@ The CSV file must contain two columns:
 | `name` | Server name |
 | `score` | Numeric server score |
 
-Example from `data/servers.csv`:
+Current `data/servers.csv`:
 
 ```csv
 name,score
@@ -119,6 +118,8 @@ Asia-Memory,85
 Asia-Network,78
 Asia-Backup,65
 Asia-CPU,88
+Asia-Web,88
+Asia-Storage,75
 ```
 
 ## 7. Configuration
@@ -128,7 +129,7 @@ The application reads its settings from `config.yaml`.
 Current configuration:
 
 ```yaml
-title: "Server Check Results"
+title: "Student Server Status"
 min_score: 70
 ```
 
@@ -145,21 +146,23 @@ Command:
 python -m src.main
 ```
 
-Example output:
+Example summary from the current input data:
 
 ```text
-Server Check Results
+Student Server Status
 
 Name          Score
 Asia-Disk       92
 Asia-Memory     85
 Asia-Network    78
 Asia-CPU        88
+Asia-Web        88
+Asia-Storage    75
 
-4 record(s) kept - average 85.8, highest Asia-disk
+6 record(s) kept - average 84.3, highest Asia-disk
 ```
 
-The example uses the current sample CSV and minimum score of 70.
+Seven records are read from the CSV file. Six meet the minimum score of 70.
 
 ## 9. Run Automated Tests
 
