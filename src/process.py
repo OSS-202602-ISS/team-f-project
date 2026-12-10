@@ -9,7 +9,7 @@ from __future__ import annotations
 
 def format_label(name: str) -> str:
     """Return a display label for a record name."""
-    return " ".join(word.capitalize() for word in name.strip().split())
+    return " ".join(word.title() for word in name.strip().split())
 
 
 def filter_records(records: list[dict], min_score: int) -> list[dict]:
