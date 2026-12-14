@@ -8,8 +8,18 @@ from __future__ import annotations
 
 
 def format_label(name: str) -> str:
-    """Return a display label for a record name."""
-    return " ".join(word.title() for word in name.strip().split())
+    """Format names while preserving existing uppercase acronyms."""
+    formatted_words = []
+
+    for word in name.strip().split():
+        parts = word.split("-")
+        formatted_parts = [
+            part if part.isupper() else part.capitalize()
+            for part in parts
+        ]
+        formatted_words.append("-".join(formatted_parts))
+
+    return " ".join(formatted_words)
 
 
 def filter_records(records: list[dict], min_score: int) -> list[dict]:
