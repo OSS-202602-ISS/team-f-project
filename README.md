@@ -1,115 +1,76 @@
-# Student Server Status Tracker
-
-A Python command-line tool that reads server performance scores from a CSV file, filters servers using a minimum score, and displays a summary in the terminal.
+﻿# Student Server Status Tracker
 
 **Team:** F
-**Track:** A
+**Course:** Open Source Software
+**Project Track:** Track A
 
-## 1. What This Tool Does
+## Project Overview
 
-The Student Server Status Tracker has three main stages:
+Student Server Status Tracker is a Python command-line application that reads server information from a CSV file, filters records based on a minimum score, displays the results in a terminal table, and optionally exports the filtered records to an Excel file.
 
-| Stage | Description |
-|---|---|
-| Input | Reads server names and scores from a CSV file. |
-| Process | Keeps records whose scores meet the configured minimum score and calculates a summary. |
-| Output | Displays filtered records in a formatted terminal table and can optionally export them to Excel. |
+## Features
 
-The default input file is `data/servers.csv`.
+- Read server records from a CSV file.
+- Filter records using a configurable minimum score.
+- Display filtered records in a formatted terminal table.
+- Calculate the average score and identify the highest-scoring server.
+- Export filtered records to an Excel file.
+- Handle empty and missing input files.
+- Preserve uppercase acronyms such as CPU in server names.
 
-The minimum score is configured in `config.yaml`. The current minimum score is 70.
+## Requirements
 
-## 2. Project Features
-
-- Reads server records from CSV files.
-- Filters records using a configurable minimum score.
-- Calculates the number of records kept, average score, and highest-scoring server.
-- Displays results in a formatted terminal table.
-- Supports optional Excel export.
-- Handles missing and empty CSV files with clear error messages.
-- Includes automated tests using pytest.
-
-## 3. Requirements
-
-- Python 3.13 or a compatible Python version.
+- Python 3.13
 - pip
-- Windows Command Prompt, PowerShell, macOS Terminal, or Linux terminal.
 
-## 4. Installation
+## Installation
 
-Clone the repository:
+Clone the repository and open the project directory.
 
-```bash
-git clone https://github.com/OSS-202602-ISS/team-f-project.git
-cd team-f-project
-```
-
-Create a virtual environment:
-
-**Windows:**
-
-```powershell
-python -m venv .venv
-.venv\Scripts\activate
-```
-
-**macOS / Linux:**
+Install dependencies:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-Install the dependencies:
+## Usage
 
-```bash
-pip install -r requirements.txt
-```
-
-## 5. Run the Application
-
-Run the application with the default input file:
+Run the application with the default configuration:
 
 ```bash
 python -m src.main
 ```
 
-The application reads `data/servers.csv` and uses the settings in `config.yaml`.
-
-### Use a different CSV file
+Use a different input file:
 
 ```bash
 python -m src.main --input data/sample_input.csv
 ```
 
-### Specify a configuration file
+Use a custom configuration:
 
 ```bash
 python -m src.main --config config.yaml
 ```
 
-### Export results to Excel
+Export filtered records to Excel:
 
 ```bash
 python -m src.main --excel output/servers.xlsx
 ```
 
-You can also combine all options:
+## Input Data
 
-```bash
-python -m src.main --input data/servers.csv --config config.yaml --excel output/servers.xlsx
-```
+The default input file is `data/servers.csv`.
 
-## 6. Input Data Format
-
-The CSV file must contain two columns:
+The CSV file uses these columns:
 
 | Column | Description |
 |---|---|
 | `name` | Server name |
-| `score` | Numeric server score |
+| `score` | Server score |
 
-Current `data/servers.csv`:
+Example:
 
 ```csv
 name,score
@@ -122,31 +83,20 @@ Asia-Web,88
 Asia-Storage,75
 ```
 
-## 7. Configuration
+## Configuration
 
-The application reads its settings from `config.yaml`.
+The application uses `config.yaml`.
 
-Current configuration:
+Example:
 
 ```yaml
 title: "Student Server Status"
 min_score: 70
 ```
 
-- `title`: Heading displayed above the result table.
-- `min_score`: Minimum score required for a record to be included.
+Only records with scores greater than or equal to the configured minimum score are kept.
 
-Records below the minimum score are excluded.
-
-## 8. Example Output
-
-Command:
-
-```bash
-python -m src.main
-```
-
-Example summary from the current input data:
+## Example Output
 
 ```text
 Student Server Status
@@ -159,24 +109,16 @@ Asia-CPU        88
 Asia-Web        88
 Asia-Storage    75
 
-6 record(s) kept - average 84.3, highest Asia-disk
+6 record(s) kept - average 84.3, highest Asia-Disk
 ```
 
-Seven records are read from the CSV file. Six meet the minimum score of 70.
+## Testing
 
-## 9. Run Automated Tests
-
-Run all tests:
+Run the automated tests:
 
 ```bash
 python -m pytest -v
 ```
-
-The current test suite contains three tests:
-
-- `test_format_label`
-- `test_filter_records_keeps_only_high_scores`
-- `test_summarize_describes_the_records`
 
 Latest verified result:
 
@@ -184,64 +126,44 @@ Latest verified result:
 3 passed
 ```
 
-## 10. Project Structure
+## Project Structure
 
 ```text
 team-f-project/
-|
-|-- data/
-|   |-- servers.csv
-|   |-- sample_input.csv
-|   |-- empty.csv
-|
-|-- docs/
-|   |-- project-plan.md
-|   |-- manual-test-table.md
-|
-|-- src/
-|   |-- main.py
-|   |-- io_utils.py
-|   |-- process.py
-|
-|-- tests/
-|   |-- test_process.py
-|
-|-- config.yaml
-|-- requirements.txt
-|-- THIRD_PARTY.md
-|-- AI_USAGE.md
-|-- CONTRIBUTING.md
-|-- LICENSE
-|-- README.md
+â”œâ”€â”€ config.yaml
+â”œâ”€â”€ data/
+â”‚   â”œâ”€â”€ servers.csv
+â”‚   â””â”€â”€ sample_input.csv
+â”œâ”€â”€ docs/
+â”‚   â”œâ”€â”€ manual-test-table.md
+â”‚   â””â”€â”€ project-plan.md
+â”œâ”€â”€ output/
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ main.py
+â”‚   â”œâ”€â”€ process.py
+â”‚   â””â”€â”€ io_utils.py
+â”œâ”€â”€ tests/
+â”‚   â””â”€â”€ test_process.py
+â”œâ”€â”€ README.md
+â””â”€â”€ requirements.txt
 ```
 
-## 11. Team Members
+## Team Members
 
-| Role | Member |
+| Member | Role |
 |---|---|
-| Project Manager and Reviewer | Sabuj Md Farhad Hossen |
-| Developer | Paul Sumit |
-| Documentation | Lama Sanam |
+| Sabuj Md Farhad Hossen | Project Manager and Reviewer |
+| Paul Sumit | Developer |
+| Lama Sanam | Documentation |
 
-## 12. Contribution Rules
+## Contribution and Review
 
-- Create a feature branch before making changes.
-- Do not push directly to `main`.
-- Open a pull request for your contribution.
-- Ask another teammate to review and approve the pull request.
-- Keep commits clear and meaningful.
-- Record AI assistance in `AI_USAGE.md`.
-- Do not commit passwords, API keys, or other secrets.
+All project contributions should be submitted through feature branches and pull requests. Changes should be reviewed and approved before merging into the protected `main` branch.
 
-See `CONTRIBUTING.md` for contribution instructions.
+## Submission Checklist
 
-## 13. Submission Checklist
-
-- [x] Working application
-- [x] CSV input file
-- [x] Score-based processing
-- [x] Terminal output
-- [x] Automated tests passing
-- [x] Project plan
-- [x] Manual test documentation
+- [x] Project implementation completed
+- [x] Automated tests executed
+- [x] Manual test cases documented
+- [x] README updated
 - [ ] Final team review and submission verification
